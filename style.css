@@ -558,3 +558,242 @@ footer{
 main .card[hidden] {
     display: none !important;
 }
+
+/*------------------------------------
+  bar graph
+------------------------------------*/
+.bar-graph-wrap {
+  position: relative;
+  height: 350px;
+  -webkit-box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+          box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+.bar-graph-wrap .graph {
+  height: 50px;
+  position: absolute;
+  left: 0;
+  border-radius: 0 4px 4px 0;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  padding: 10px;
+  -webkit-animation: graphAnim 2.5s forwards;
+          animation: graphAnim 2.5s forwards;
+}
+.bar-graph-wrap .graph span {
+  font-size: 14px;
+  color: #ffffff;
+}
+@media screen and (max-width: 750px) {
+  .bar-graph-wrap .graph span {
+    font-size: 12px;
+  }
+}
+.bar-graph-wrap .graph.blue {
+  top: 15%;
+  background: #03a9f4;
+  width: 88%;
+}
+.bar-graph-wrap .graph.red {
+  top: 0;
+  bottom: 0;
+  margin: auto;
+  background: #ff3051;
+  width: 65%;
+}
+.bar-graph-wrap .graph.green {
+  bottom: 15%;
+  background: #1fd26c;
+  width: 27%;
+}
+ 
+@-webkit-keyframes graphAnim {
+  0% {
+    -webkit-transform: translateX(-100%);
+            transform: translateX(-100%);
+  }
+  100% {
+    -webkit-transform: translateX(0);
+            transform: translateX(0);
+  }
+}
+ 
+@keyframes graphAnim {
+  0% {
+    -webkit-transform: translateX(-100%);
+            transform: translateX(-100%);
+  }
+  100% {
+    -webkit-transform: translateX(0);
+            transform: translateX(0);
+  }
+}
+
+
+.bar-chart {
+  max-width: 600px;
+  margin: 20px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 70px 1fr 65px;
+  align-items: center;
+  gap: 12px;
+}
+
+.bar-label,
+.bar-value {
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.bar-track {
+  height: 24px;
+  background: #222;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: #d4af37;
+  border-radius: 6px;
+  transition: width 0.6s ease;
+}
+
+/* ===== 画面を狭くしたときの崩れ防止（タブレット〜スマホ共通） ===== */
+@media screen and (max-width: 1024px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px 24px;
+    min-height: auto;
+  }
+
+  .title-area {
+    flex-wrap: wrap;
+    margin-right: 0;
+    gap: 8px 14px;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    width: 100%;
+  }
+
+  nav a {
+    margin-left: 0;
+  }
+
+  .hero {
+    height: auto;
+    min-height: 360px;
+    padding: 48px 24px;
+  }
+
+  .hero p {
+    width: 100%;
+    max-width: 560px;
+  }
+}
+
+/* ===== スマホ・さらに狭い画面用（768px以下） ===== */
+@media screen and (max-width: 768px) {
+  body {
+    padding: 0;
+    overflow-x: hidden; /* 横スクロールの発生を防ぐ */
+  }
+
+  header h1 {
+    font-size: 26px;
+  }
+
+  header h2 {
+    font-size: 14px;
+  }
+
+  nav a {
+    font-size: 14px;
+  }
+
+  .hero {
+    min-height: 300px;
+    padding: 36px 18px;
+  }
+
+  .hero h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+  }
+
+  .hero p {
+    font-size: 15px;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 20px;
+  }
+
+  /* 2列カードを1列にしてはみ出し・窮屈さを防ぐ */
+  main {
+    width: 92%;
+    margin: 24px auto;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .card {
+    padding: 20px;
+    min-width: 0; /* グリッド内の文字はみ出し防止 */
+  }
+
+  /* タイムラインやデータ枠を画面幅にフィットさせる */
+  .timeline-box {
+    width: 92%;
+    padding: 16px;
+  }
+
+  .timeline-box h2 {
+    font-size: 22px;
+  }
+
+  /* テーブルが狭い画面でも崩れないようにする */
+  table {
+    font-size: 14px;
+  }
+
+  th, td {
+    padding: 8px 6px;
+  }
+
+  /* 既存の棒グラフ（.graph / .bar）の調整 */
+  .graph {
+    gap: 10px;
+    padding: 12px;
+    height: 200px;
+  }
+
+  .bar {
+    width: 36px;
+    font-size: 12px;
+  }
+
+  .close {
+    top: 12px;
+    right: 18px;
+    font-size: 32px;
+  }
+}
